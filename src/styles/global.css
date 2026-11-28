@@ -1,5 +1,138 @@
 @import "tailwindcss";
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --surface-bg: #ffffff;
+  --surface-alt: #f9fafb;
+  --surface-hover: #ffffff;
+  --text-primary: #111827;
+  --text-heading: #111827;
+  --text-muted: #4b5563;
+  --text-soft: #6b7280;
+  --border-color: #e5e7eb;
+  --timeline-color: #d1d5db;
+  --font-sans: "DM Sans", "IBM Plex Mono", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #0b1120;
+  --surface-bg: #111827;
+  --surface-alt: #151f32;
+  --surface-hover: #1b2940;
+  --text-primary: #edf2f7;
+  --text-heading: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-soft: #94a3b8;
+  --border-color: #29384f;
+  --timeline-color: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--page-bg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
 
 body {
-  font-family: 'IBM Plex Mono', monospace;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+h1,
+h2,
+h3,
+.font-bold {
+  font-family: var(--font-sans);
+}
+
+.font-mono,
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+html[data-theme="dark"] #hero {
+  background: var(--page-bg) !important;
+}
+
+html[data-theme="dark"] #hero > .absolute.inset-0 {
+  background: radial-gradient(
+    ellipse 800px 1200px at 0% 0%,
+    rgba(29, 78, 216, 0.32) 0%,
+    rgba(29, 78, 216, 0.18) 25%,
+    rgba(29, 78, 216, 0.08) 45%,
+    rgba(11, 17, 32, 0.4) 70%,
+    #0b1120 100%
+  ) !important;
+}
+
+html[data-theme="dark"] #hero svg {
+  stroke: #334155;
+}
+
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-black {
+  color: var(--text-heading) !important;
+}
+
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500 {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-gray-100 {
+  background-color: var(--surface-bg) !important;
+}
+
+html[data-theme="dark"] section:not(#hero),
+html[data-theme="dark"] footer {
+  background-color: var(--page-bg);
+}
+
+html[data-theme="dark"] .hover\:bg-gray-200:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300 {
+  border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .bg-gray-300,
+html[data-theme="dark"] .bg-gray-400 {
+  background-color: var(--timeline-color) !important;
+}
+
+html[data-theme="dark"] .bg-gray-900,
+html[data-theme="dark"] .bg-gray-800,
+html[data-theme="dark"] .bg-gray-700 {
+  background-color: #1e2b44 !important;
+}
+
+html[data-theme="dark"] .text-white {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .text-gray-100 {
+  color: #334155 !important;
+}
+
+html[data-theme="dark"] .bg-white\/80 {
+  background-color: rgba(11, 17, 32, 0.88) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] #theme-toggle {
+  border-color: var(--border-color);
+  background-color: rgba(17, 24, 39, 0.92);
+  color: #fbbf24;
 }

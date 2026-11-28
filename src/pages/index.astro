@@ -20,12 +20,27 @@ import "../styles/global.css";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (() => {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+      })();
+    </script>
     <title>{siteConfig.name} - {siteConfig.title}</title>
   </head>
   <body>
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to dark theme"
+      title="Switch theme"
+      class="fixed top-4 right-4 z-[60] h-11 w-11 rounded-full border border-gray-200 bg-white/90 text-gray-800 shadow-md backdrop-blur-sm transition-colors duration-300 hover:border-gray-300"
+    >
+      <span id="theme-icon" aria-hidden="true" class="text-lg">☾</span>
+    </button>
     <Header />
     <section>
       <Hero />
@@ -35,5 +50,30 @@ import "../styles/global.css";
       <Education />
     </section>
     <Footer />
+
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+
+      const syncThemeControl = () => {
+        const isDark = document.documentElement.dataset.theme === "dark";
+        if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
+        themeToggle?.setAttribute(
+          "aria-label",
+          isDark ? "Switch to original light theme" : "Switch to dark theme",
+        );
+        themeToggle?.setAttribute("title", isDark ? "Use original theme" : "Use dark theme");
+      };
+
+      themeToggle?.addEventListener("click", () => {
+        const nextTheme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("portfolio-theme", nextTheme);
+        syncThemeControl();
+      });
+
+      syncThemeControl();
+    </script>
   </body>
 </html>

@@ -146,21 +146,24 @@ devportfolio/
 └── tsconfig.json            # TypeScript configuration
 ```
 
-## Local Development
+## Local Development (Docker)
 
-If you'd like to run it locally:
+Install Docker Desktop (or Docker Engine with the Compose plugin), then run these commands from the project root:
 
-```
-git clone https://github.com/RyanFitzgerald/devportfolio.git
-cd devportfolio
-npm install
+```sh
+docker compose up --build
 ```
 
-After that, start up the Astro dev server with:
+Open [http://localhost:4321](http://localhost:4321). The project files are mounted into the container, so source changes are picked up by Astro while the dev server is running.
 
+Stop the server with `Ctrl+C`, or run `docker compose down` from another terminal. If you change dependencies in `package.json` or `package-lock.json`, recreate the dependencies volume:
+
+```sh
+docker compose down --volumes
+docker compose up --build
 ```
-npm run dev
-```
+
+Node.js and npm do not need to be installed on the host; they run inside the Docker container.
 
 ## Deployment
 
@@ -184,4 +187,4 @@ This project is fully and completely MIT. See LICENSE.md.
 
 ## Questions?
 
-Feel free to reach out on [X (Twitter)](https://x.com/rfitzio) if you have any questions or need help.
+Feel free to reach out via email (bam.akindele@gmail.com) if you have any questions or need help.
