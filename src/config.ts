@@ -29,11 +29,11 @@ export const siteConfig = {
       skills: ["HTML5", "CSS3","JavaScript (ES6+)", "Node.js", "AWS", "GitHub Actions", "AWS CloudFront", "AWS Route 53"],
     },
     {
-      name: "ExtensionKit",
+      name: "Automated Infrastructure Operations & Management Platform",
       description:
-        "Kit to jump-start your Chrome extension projects with a variety of battle-tested starter templates & examples",
-      link: "https://extensionkit.io/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "A centralized infrastructure management platform designed to automate routine System Administrator responsibilities across Windows and Linux server environments. The platform integrates infrastructure monitoring, configuration management, patch management, asset inventory, and automated remediation to improve system availability, security, and operational efficiency.",
+      link: "https://github.com/bamakindele",
+      skills: ["Python", "PowerShell", "Ansible", "Prometheus", "Grafana"],
     },
   ],
   experience: [
