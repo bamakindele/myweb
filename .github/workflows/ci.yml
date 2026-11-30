@@ -76,7 +76,6 @@ jobs:
           role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-            # Print the assumed identity to help diagnose AWS account/role configuration.
       - name: Verify AWS credentials
         run: |
           # Confirm that the OIDC role was assumed successfully and the AWS CLI is usable.
