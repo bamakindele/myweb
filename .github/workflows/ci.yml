@@ -76,6 +76,12 @@ jobs:
           role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+            # Print the assumed identity to help diagnose AWS account/role configuration.
+      - name: Verify AWS credentials
+        run: |
+          # Confirm that the OIDC role was assumed successfully and the AWS CLI is usable.
+          aws sts get-caller-identity
+
       - name: Sync Site to S3
         run: aws s3 sync ./dist "s3://${S3_BUCKET}" --delete
 
