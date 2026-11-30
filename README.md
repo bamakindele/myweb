@@ -170,6 +170,26 @@ The template can be deployed to any static hosting service easily (and in most c
 
 Want to deploy somewhere else? Find more guides [here](https://docs.astro.build/en/guides/deploy/).
 
+### AWS with GitHub Actions
+
+The GitHub Actions workflow validates pull requests and deploys pushes to `main` to S3, then invalidates the CloudFront cache. Deployment uses GitHub OIDC to assume an AWS role rather than storing long-lived AWS credentials in GitHub.
+
+The role trust policy must match both the OIDC audience (`sts.amazonaws.com`) and the repository subject. The subject format includes the GitHub owner and repository IDs:
+
+```text
+repo:<owner>@<owner-id>/<repository>@<repository-id>:ref:refs/heads/main
+```
+
+For this repository, the expected subject is:
+
+```text
+repo:bamakindele@75641284/myweb@1475158776:ref:refs/heads/main
+```
+
+If you fork this project, update the owner, repository, and numeric IDs in the Terraform variables and trust policy. The workflow's **Inspect GitHub OIDC subject** step prints the subject claim (not the OIDC token) before attempting to assume the role, which can help diagnose trust-policy mismatches.
+
+Set the `AWS_GITHUB_ROLE_ARN` and `CLOUDFRONT_DISTRIBUTION_ID` repository secrets. Update the `AWS_REGION` and `S3_BUCKET` values in `.github/workflows/ci.yml` for your deployment.
+
 ## Changelog
 
 To view the changelog, see CHANGELOG.md.

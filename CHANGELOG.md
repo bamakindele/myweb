@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Documented AWS deployment through GitHub Actions using OIDC, including the ID-qualified repository subject format and subject inspection step.
+
 ### 2.0.0
 
 - Complete rewrite of the template using Astro and Tailwind
