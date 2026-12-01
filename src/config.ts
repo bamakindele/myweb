@@ -113,7 +113,7 @@ export const siteConfig = {
       degree: "Bachelor of Science in Computer Science",
       dateRange: "2007 - 2011",
       achievements: [
-        "Graduated Magna Cum Laude with 3.8 GPA",
+        "Designed and developed an automated inventory and sales record system with a relational database and user-friendly interface to eliminate manual tracking errors, streamline stock monitoring, and generate real-time reports.",
       ],
     },
     {
@@ -121,7 +121,7 @@ export const siteConfig = {
       degree: "Master of Science in Information Technology",
       dateRange: "2013 - 2015",
       achievements: [
-        "Completed 500+ hours of coursework",
+        "Evaluated consumer behavior and key factors driving internet banking adoption, delivering actionable insights to improve digital user trust, accessibility, and financial technology acceptance."
       ],
     },
         {
@@ -129,7 +129,7 @@ export const siteConfig = {
       degree: "Graduate Certificate in Business Administration",
       dateRange: "2015 - 2016",
       achievements: [
-        "Completed 500+ hours of coursework",
+        "Completed a comprehensive macroeconomic case study on Turkey to faculty and industry panelists, delivering actionable market-entry and currency-risk mitigation strategies.",
       ],
     },
   ],
