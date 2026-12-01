@@ -29,7 +29,7 @@ export const siteConfig = {
       skills: ["HTML5", "CSS3","JavaScript (ES6+)", "Node.js", "AWS", "GitHub Actions", "AWS CloudFront", "AWS Route 53"],
     },
     {
-      name: "Automated Infrastructure Operations & Management Platform",
+      name: "Automated Infrastructure Operations & Management Platform -'in progress'",
       description:
         "A centralized infrastructure management platform designed to automate routine System Administrator responsibilities across Windows and Linux server environments. The platform integrates infrastructure monitoring, configuration management, patch management, asset inventory, and automated remediation to improve system availability, security, and operational efficiency.",
       link: "https://github.com/bamakindele",
