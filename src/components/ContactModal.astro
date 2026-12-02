@@ -1,0 +1,201 @@
+<dialog
+  id="contact-dialog"
+  aria-labelledby="contact-title"
+  aria-describedby="contact-description"
+  class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl border border-gray-200 bg-white p-0 text-gray-800 shadow-2xl"
+>
+  <div class="p-6 sm:p-8">
+    <div class="mb-6 flex items-start justify-between gap-4">
+      <div>
+        <h2 id="contact-title" class="text-2xl font-bold text-gray-900">Get in touch</h2>
+        <p id="contact-description" class="mt-2 text-sm text-gray-600">
+          Send me a message and I will get back to you.
+        </p>
+      </div>
+      <button
+        type="button"
+        data-contact-close
+        aria-label="Close contact form"
+        class="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="h-5 w-5"
+        >
+          <path d="m18 6-12 12M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form id="contact-form" class="space-y-5">
+      <div class="contact-honeypot" aria-hidden="true">
+        <label for="contact-website">Leave this field empty</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <div>
+        <label for="contact-name" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Name
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          maxlength="100"
+          required
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20"
+        />
+      </div>
+
+      <div>
+        <label for="contact-email" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Email
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20"
+        />
+      </div>
+
+      <div>
+        <label for="contact-message" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Message
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="5"
+          maxlength="5000"
+          required
+          class="w-full resize-y rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20"
+        ></textarea>
+      </div>
+
+      <p id="contact-status" role="status" aria-live="polite" class="min-h-5 text-sm text-gray-600"></p>
+
+      <button
+        id="contact-submit"
+        type="submit"
+        class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Send message
+      </button>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  dialog::backdrop {
+    background: rgb(17 24 39 / 60%);
+    backdrop-filter: blur(3px);
+  }
+
+  .contact-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  html[data-theme="dark"] #contact-dialog {
+    background-color: var(--surface-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+
+  html[data-theme="dark"] #contact-dialog label,
+  html[data-theme="dark"] #contact-title {
+    color: var(--text-heading);
+  }
+
+  html[data-theme="dark"] #contact-dialog input:not([type="hidden"]),
+  html[data-theme="dark"] #contact-dialog textarea {
+    background-color: var(--page-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+
+  html[data-theme="dark"] #contact-dialog [data-contact-close]:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-heading);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#contact-dialog");
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = document.querySelector<HTMLParagraphElement>("#contact-status");
+  const submitButton = document.querySelector<HTMLButtonElement>("#contact-submit");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-contact-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      status!.textContent = "";
+      dialog!.showModal();
+    });
+  });
+
+  document.querySelector("[data-contact-close]")?.addEventListener("click", () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    submitButton!.disabled = true;
+    status!.textContent = "Sending your message...";
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          message: formData.get("message"),
+          website: formData.get("website"),
+        }),
+      });
+
+      if (response.status === 429) {
+        status!.textContent = "Too many submissions. Please wait a moment and try again.";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}.`);
+      }
+
+      status!.textContent = "Thanks for reaching out. Your message has been sent.";
+      form.reset();
+    } catch {
+      status!.textContent = "Your message could not be sent. Please try again later.";
+    } finally {
+      submitButton!.disabled = false;
+    }
+  });
+</script>
