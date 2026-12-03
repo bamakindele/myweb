@@ -22,11 +22,11 @@ export const siteConfig = {
       skills: ["React", "Node.js", "AWS", "FastAPI", "PostgreSQL"],
     },
     {
-      name: "Cloud-Hosted Personal Portfolio & Automated CI/CD Pipeline",
+      name: "Serverless Personal Portfolio & Automated CI/CD Pipeline",
       description:
       "Designed and deployed a responsive static portfolio built with HTML5, CSS3, and modern JavaScript (ES6+) to showcase systems engineering and cloud infrastructure projects. Automated end-to-end delivery using GitHub Actions to validate code and deploy updates seamlessly to a custom-domain cloud environment with zero manual intervention.",
-      link: "http://localhost:4321/",
-      skills: ["HTML5", "CSS3","JavaScript (ES6+)", "Node.js", "AWS", "GitHub Actions", "AWS CloudFront", "AWS Route 53"],
+      link: "https://bamio.dev",
+      skills: ["Astro", "Node.js", "GitHub Actions", "Route 53", "ACM", "CloudFront", "S3", "API Gateway", "Lambda", "SES", "CloudWatch", "SNS"],
     },
     {
       name: "Automated Infrastructure Operations & Management Platform -'in progress'",
