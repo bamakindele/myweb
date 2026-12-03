@@ -1,26 +1,58 @@
 <img width="1887" height="883" alt="myweb_home" src="https://github.com/user-attachments/assets/4e1a9690-a163-4207-bdd2-0b4ac7d96d84" />
 
-# MyWeb Template
+# Bamidele Akindele Portfolio
 
-A modern, minimalist portfolio template built with Astro and Tailwind CSS. Perfect for developers looking to showcase their skills, experience, and projects in a clean, professional way.
+A responsive, statically generated portfolio presenting my background, skills, projects, work experience, and education. A contact modal sends messages through an AWS serverless email endpoint.
 
-This was completely rebuilt from the ground up from V1. This template was built to be entirely ready to go with a quick config edit (see below) but also provides the ability to easily extend in whatever way you want.
+## What the Project Does
 
-This template also comes with `CLAUDE.md` and `.cursor/rules` files for easy integration with your existing AI workflows.
+The site publishes portfolio content from `src/config.ts` and provides a contact form. The site itself is static; only contact form submissions invoke backend services.
 
+## Technologies Used
 
-## Built With
+- **Frontend and build:** Astro 7, TypeScript, Tailwind CSS 4, Vite 8, Node.js 22, and npm.
+- **Contact backend:** API Gateway HTTP API, AWS Lambda (Python 3.13), Boto3/SESv2, and Amazon SES.
+- **AWS hosting and networking:** Amazon S3, CloudFront with Origin Access Control, Route 53, and ACM.
+- **Monitoring and notifications:** CloudWatch Logs and alarms, Amazon SNS.
+- **Infrastructure and delivery:** Terraform 1.5+, AWS and Archive providers, GitHub Actions, GitHub OIDC, AWS CLI, Trivy, and `npm audit`.
+- **Icons:** Inline SVGs.
 
-- **[Astro](https://astro.build/)** - Static site generator for modern web apps
-- **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[Tabler Icons](https://tabler.io/icons)** - Free and open source icons
-- **TypeScript** - For type-safe configuration
+## Architecture Decisions
 
-## Updating the Template
+- Astro generates static pages because portfolio content changes infrequently; S3 and CloudFront serve them without an always-running web server.
+- The S3 bucket blocks public access. CloudFront uses Origin Access Control to retrieve site files, and ACM provides HTTPS for the custom domain.
+- CloudFront sends `/api/*` requests to an API Gateway HTTP API, which invokes Lambda for contact submissions. Lambda calls SES, keeping email-sending permissions out of the browser and avoiding a continuously running backend.
+- The Lambda is not attached to a VPC; it has no private database or internal service to reach.
+- GitHub Actions uses OIDC to assume an IAM role rather than storing long-lived AWS access keys.
+
+## How It Is Deployed
+
+The workflow in `.github/workflows/ci.yml` runs `npm ci` and builds pull requests. It also runs `npm audit` and Trivy; both are currently configured not to block the workflow on findings. A push to `main` builds the site, assumes the AWS deployment role using OIDC, syncs `dist/` to S3, and invalidates CloudFront.
+
+The workflow requires the `AWS_GITHUB_ROLE_ARN` and `CLOUDFRONT_DISTRIBUTION_ID` repository secrets. Its AWS region and S3 bucket are configured in the workflow file.
+
+The workflow deploys **only the static site**. It does not apply Terraform or update Lambda, API Gateway, SES, or monitoring resources. Terraform files and state are intentionally excluded from Git, so infrastructure must be provisioned and updated separately from locally retained Terraform configuration. No Terraform apply is run by this repository’s workflow.
+
+## How It Is Monitored
+
+The local Terraform configuration defines CloudWatch log groups for Lambda and API Gateway with 14-day retention, plus alarms for Lambda errors (at least 1 per 5 minutes), p99 duration (at least 4,000 ms in 2 of 3 five-minute periods), throttles (at least 1 per 5 minutes), API Gateway 5XX errors (at least 1 per 5 minutes), and 4XX errors (at least 10 in 2 of 3 five-minute periods). Alarm and recovery notifications go to an SNS email subscription.
+
+These resources take effect only after the Terraform configuration is applied. The SNS subscription must also be confirmed from the email AWS sends to the configured recipient. Missing alarm data is treated as non-breaching.
+
+## Operational Considerations
+
+- The contact API is public and unauthenticated by design. Lambda validates submitted fields and checks a honeypot; API Gateway throttling is configured at 5 requests per second with a burst of 5, but throttling is best-effort and is not complete bot protection.
+- SES must verify the sender domain and DKIM records. In the SES sandbox, recipients must also be verified; production access is required to send to unverified recipients.
+- Contact messages are sent directly through SES; the application does not store or queue submissions for retry. Check Lambda and API Gateway CloudWatch logs when a message fails.
+- CloudWatch log retention is 14 days. SNS email subscriptions require manual confirmation.
+- Terraform state is local and excluded from Git. Keep the Terraform configuration and state backed up securely; without them, managing or reproducing the AWS infrastructure is harder.
+- AWS resource usage, CloudWatch alarms/logs, and email sending may incur charges.
+
+## Customize the Portfolio
 
 ### Configuration
 
-The template is designed to be easily customizable through the `src/config.ts` file. This single file controls:
+The portfolio is designed to be easily customized through the `src/config.ts` file. This single file controls:
 
 - **Personal Information**: Name, title, description
 - **Accent Color**: Primary color theme (changing this will change the accent color site wide)
@@ -111,70 +143,65 @@ education: [
 
 ### Icons
 
-The template uses [Tabler Icons](https://tabler.io/icons) for all icons. If you wish to add more icons and have it look consistent with what's already there, you can browse through their extensive icon library.
+Icons are inline SVGs in the Astro components.
 
 ## Project Structure
 
 ```
-devportfolio/
+portfolio/
+├── .cursor/
+│   └── rules                  # Cursor project instructions
+├── .github/
+│   └── workflows/
+│       └── ci.yml             # Build, scan, and static-site deployment
+├── docs/
+│   ├── myweb_netdiag.pdf      # AWS architecture diagram
+│   └── runbook.md            # Architecture and operations runbook
+├── .vscode/
+│   ├── extensions.json        # Recommended extensions
+│   └── launch.json            # Editor launch configuration
 ├── public/
-│   └── favicon.svg          # Site favicon
+│   └── favicon.svg            # Site favicon
 ├── src/
-│   ├── components/          # Astro components
-│   │   ├── About.astro      # About section
-│   │   ├── Education.astro  # Education section
-│   │   ├── Experience.astro # Work experience section
-│   │   ├── Footer.astro     # Site footer
-│   │   ├── Header.astro     # Navigation header
-│   │   ├── Hero.astro       # Hero/intro section
-│   │   └── Projects.astro   # Projects showcase
+│   ├── components/            # Astro components
+│   │   ├── About.astro
+│   │   ├── ContactModal.astro # Contact form modal
+│   │   ├── Education.astro
+│   │   ├── Experience.astro
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
+│   │   ├── Hero.astro
+│   │   └── Projects.astro
 │   ├── pages/
-│   │   └── index.astro      # Main page layout
+│   │   └── index.astro        # Main page layout
 │   ├── styles/
-│   │   └── global.css       # Global styles
-│   └── config.ts            # Site configuration
-├── astro.config.mjs         # Astro configuration
-├── package.json             # Project dependencies
-├── tailwind.config.js       # Tailwind configuration
-└── tsconfig.json            # TypeScript configuration
+│   │   └── global.css         # Global styles and themes
+│   └── config.ts              # Site content and links
+├── .gitignore
+├── astro.config.mjs
+├── CHANGELOG.md
+├── CLAUDE.md
+├── LICENSE
+├── package-lock.json
+├── package.json
+├── README.md
+└── tsconfig.json
 ```
 
-## Local Development (Docker)
+Generated folders such as `node_modules/`, `.astro/`, and `dist/` are omitted. The local `terraform/` directory is intentionally excluded from Git.
 
-Install Docker Desktop (or Docker Engine with the Compose plugin), then run these commands from the project root:
+## Local Development
 
 ```sh
-docker compose up --build
+npm ci
+npm run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321). The project files are mounted into the container, so source changes are picked up by Astro while the dev server is running.
+Astro serves the development site at [http://localhost:4321](http://localhost:4321). Use `npm run build` to generate `dist/` and `npm run preview` to preview the production build locally.
 
-Stop the server with `Ctrl+C`, or run `docker compose down` from another terminal. If you change dependencies in `package.json` or `package-lock.json`, recreate the dependencies volume:
+## GitHub OIDC Trust Details
 
-```sh
-docker compose down --volumes
-docker compose up --build
-```
-
-Node.js and npm do not need to be installed on the host; they run inside the Docker container.
-
-## Deployment
-
-The template can be deployed to any static hosting service easily (and in most cases, completely free). Here are some options:
-
-- To deploy with Netlify, [click here](https://docs.astro.build/en/guides/deploy/netlify/).
-- To deploy with Vercel, [click here](https://docs.astro.build/en/guides/deploy/vercel/).
-- To deploy with GitHub Pages, [click here](https://docs.astro.build/en/guides/deploy/github/).
-- To deploy with Cloudflare Pages, [click here](https://docs.astro.build/en/guides/deploy/cloudflare/).
-- To deploy with Render, [click here](https://docs.astro.build/en/guides/deploy/render/).
-
-Want to deploy somewhere else? Find more guides [here](https://docs.astro.build/en/guides/deploy/).
-
-### AWS with GitHub Actions
-
-The GitHub Actions workflow validates pull requests and deploys pushes to `main` to S3, then invalidates the CloudFront cache. Deployment uses GitHub OIDC to assume an AWS role rather than storing long-lived AWS credentials in GitHub.
-
-The role trust policy must match both the OIDC audience (`sts.amazonaws.com`) and the repository subject. The subject format includes the GitHub owner and repository IDs:
+Deployment uses GitHub OIDC to assume an AWS role rather than storing long-lived AWS credentials in GitHub. The role trust policy must match both the OIDC audience (`sts.amazonaws.com`) and the repository subject. The subject format includes the GitHub owner and repository IDs:
 
 ```text
 repo:<owner>@<owner-id>/<repository>@<repository-id>:ref:refs/heads/main
@@ -186,9 +213,7 @@ For this repository, the expected subject is:
 repo:bamakindele@75641284/myweb@1475158776:ref:refs/heads/main
 ```
 
-If you fork this project, update the owner, repository, and numeric IDs in the Terraform variables and trust policy. The workflow's **Inspect GitHub OIDC subject** step prints the subject claim (not the OIDC token) before attempting to assume the role, which can help diagnose trust-policy mismatches.
-
-Set the `AWS_GITHUB_ROLE_ARN` and `CLOUDFRONT_DISTRIBUTION_ID` repository secrets. Update the `AWS_REGION` and `S3_BUCKET` values in `.github/workflows/ci.yml` for your deployment.
+If you fork this project, update the owner, repository, and numeric IDs in the IAM role trust policy. The workflow's **Inspect GitHub OIDC subject** step prints the subject claim (not the OIDC token) before attempting to assume the role, which can help diagnose trust-policy mismatches.
 
 ## Changelog
 
@@ -196,7 +221,7 @@ To view the changelog, see CHANGELOG.md.
 
 ## License
 
-This project is fully and completely MIT. See LICENSE.md.
+This project is licensed under the MIT License. See [LICENSE](./LICENSE).
 
 ## Questions?
 

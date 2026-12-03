@@ -11,7 +11,7 @@ This is a modern, minimalist portfolio template built with Astro and Tailwind CS
 - **Astro**: Static site generator
 - **Tailwind CSS v4**: Utility-first CSS framework using the new @tailwindcss/vite plugin
 - **TypeScript**: For type-safe configuration
-- **Tabler Icons**: Icon library
+- **Icons**: Inline SVGs in Astro components
 
 ## Development Commands
 
@@ -25,7 +25,7 @@ npm run preview   # Preview production build
 
 The project follows a component-based architecture with all customization centralized in `src/config.ts`:
 
-- **Components** (`src/components/`): Individual Astro components for each section (Hero, About, Projects, Experience, Education, Header, Footer)
+- **Components** (`src/components/`): Individual Astro components for each section, including the contact form modal
 - **Main Layout** (`src/pages/index.astro`): Single-page layout that imports all components
 - **Configuration** (`src/config.ts`): Single source of truth for all content and customization
 
@@ -50,7 +50,7 @@ When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
 3. Maintain the existing monospace font aesthetic
-4. Use Tabler Icons for consistency with existing icons
+4. Follow existing inline SVG icon patterns for consistency
 
 ## Configuration Structure
 

@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+- Added a contact-form modal, opened from the email icons, and connected the form to the API Gateway, Lambda, and SES email flow.
+- Added local Terraform configuration for SNS email notifications and CloudWatch alarms for Lambda errors, duration, throttles, and API Gateway 4XX/5XX responses. These changes are not applied automatically.
+- Documented the project architecture, technologies, deployment flow, monitoring, and operational considerations; refreshed the README project tree.
 - Documented AWS deployment through GitHub Actions using OIDC, including the ID-qualified repository subject format and subject inspection step.
+- Updated `.gitignore` to exclude the Terraform directory and its local files from Git.
 
 ### 2.0.0
 

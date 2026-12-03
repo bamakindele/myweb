@@ -40,7 +40,7 @@ This is a modern portfolio template built with Astro and Tailwind CSS v4. The pr
 ### When Modifying Components
 1. Read the existing component structure first
 2. Maintain consistency with other components
-3. Use Tabler Icons for any new icons
+3. Follow existing inline SVG icon patterns for any new icons
 4. Test with different config variations (empty data, full data)
 
 ### File Organization
@@ -76,4 +76,4 @@ npm run preview # Preview production build
 - No testing framework is configured
 - No linting tools are set up
 - The project uses Tailwind CSS v4 with Vite plugin
-- All icons should come from Tabler Icons for consistency
+- Use inline SVG icons, following existing component patterns
