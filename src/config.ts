@@ -19,7 +19,7 @@ export const siteConfig = {
       description:
       "Developed a full-stack Employee Management Application using **React, FastAPI, and PostgreSQL**. The application features secure user authentication and employee record management, allowing authorized users to view, add, and update employee information through a responsive web interface. FastAPI handles backend operations and API requests, while PostgreSQL provides persistent data storage.",
       link: "https://github.com/bamakindele/employee-management-app",
-      skills: ["React", "Node.js", "AWS", "FastAPI", "PostgreSQL"],
+      skills: ["React", "JavaScript", "Vite", "Python", "FastAPI", "Unicorn", "PostgreSQL", "AWS RDS", "pgAdmin", "Docker", "Kubernetes", "Helm", "AWS (EKS, ECR, RDS, VPC, IAM)", "Terraform", "AWS Secrets Manager", "GitHub Actions", "Trivy","Prometheus", "Grafana", "Alertmanager", "npm", "Bash"],
     },
     {
       name: "Serverless Personal Portfolio & Automated CI/CD Pipeline",
