@@ -161,7 +161,7 @@ portfolio/
 │   ├── extensions.json        # Recommended extensions
 │   └── launch.json            # Editor launch configuration
 ├── public/
-│   └── favicon.svg            # Site favicon
+│   └── favicon.svg            # Site favicon, images
 ├── src/
 │   ├── components/            # Astro components
 │   │   ├── About.astro

@@ -1,5 +1,34 @@
 ---
 import { siteConfig } from "../config";
+
+const skillIcons: Record<
+  string,
+  string
+> = {
+  Javascript: "devicon:javascript",
+  React: "devicon:react",
+  "Node.js": "devicon:nodejs",
+  Python: "devicon:python",
+  Terraform: "devicon:terraform",
+  AWS: "devicon:amazonwebservices",
+  Docker: "devicon:docker",
+  Ansible: "devicon:ansible",
+  Kubernetes: "devicon:kubernetes",
+  Linux: "devicon:linux",
+  Git: "devicon:git",
+  OIDC: "mdi:openid",
+  Prometheus: "devicon:prometheus",
+  Grafana: "devicon:grafana",
+  Jenkins: "devicon:jenkins",
+  Nginx: "devicon:nginx",
+  Apache: "devicon:apache",
+  "Windows Server": "devicon:windows8",
+  "Active Directory": "mdi:microsoft-azure",
+  PowerShell: "devicon:powershell",
+  Bash: "devicon:bash",
+  "SQL Server": "thesvg-color:microsoft-sql-server",
+  TSQL: "thesvg-color:microsoft-sql-server",
+};
 ---
 
 <section id="about" class="p-8 sm:p-12 md:p-16 lg:p-24">
@@ -24,13 +53,39 @@ import { siteConfig } from "../config";
         </p>
 
         <div class="pt-4">
-          <div class="flex flex-wrap gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {
-              siteConfig.skills.map((skill) => (
-                <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-100 text-gray-800 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-200 transition-colors duration-200">
-                  {skill}
-                </span>
-              ))
+              siteConfig.skills.map((skill) => {
+                const icon = skillIcons[skill];
+
+                return (
+                  <div
+                    class="flex min-h-12 items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-800 transition-colors duration-200 hover:bg-gray-100"
+                    title={skill}
+                  >
+                    {icon ? (
+                      <iconify-icon
+                        icon={icon}
+                        width="24"
+                        height="24"
+                        class="h-6 w-6 shrink-0"
+                        aria-hidden="true"
+                      ></iconify-icon>
+                    ) : (
+                      <span
+                        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold text-white"
+                        style={`background-color: ${siteConfig.accentColor}`}
+                        aria-hidden="true"
+                      >
+                        {skill.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                    <span class="text-sm sm:text-base font-medium leading-tight">
+                      {skill}
+                    </span>
+                  </div>
+                );
+              })
             }
           </div>
         </div>

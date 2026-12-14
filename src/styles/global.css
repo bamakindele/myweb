@@ -1,21 +1,5 @@
 @import "tailwindcss";
 :root {
-  color-scheme: light;
-  --page-bg: #ffffff;
-  --surface-bg: #ffffff;
-  --surface-alt: #f9fafb;
-  --surface-hover: #ffffff;
-  --text-primary: #111827;
-  --text-heading: #111827;
-  --text-muted: #4b5563;
-  --text-soft: #6b7280;
-  --border-color: #e5e7eb;
-  --timeline-color: #d1d5db;
-  --font-sans: "DM Sans", "IBM Plex Mono", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
-}
-
-html[data-theme="dark"] {
   color-scheme: dark;
   --page-bg: #0b1120;
   --surface-bg: #111827;
@@ -27,6 +11,22 @@ html[data-theme="dark"] {
   --text-soft: #94a3b8;
   --border-color: #29384f;
   --timeline-color: #475569;
+  --font-sans: "DM Sans", "IBM Plex Mono", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --surface-bg: #ffffff;
+  --surface-alt: #f9fafb;
+  --surface-hover: #ffffff;
+  --text-primary: #111827;
+  --text-heading: #111827;
+  --text-muted: #4b5563;
+  --text-soft: #6b7280;
+  --border-color: #e5e7eb;
+  --timeline-color: #d1d5db;
 }
 
 html {
@@ -72,6 +72,13 @@ html[data-theme="dark"] #hero > .absolute.inset-0 {
 
 html[data-theme="dark"] #hero svg {
   stroke: #334155;
+}
+
+html[data-theme="dark"] #hero .hero-portrait {
+  border-color: rgba(203, 213, 225, 0.7);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.45),
+    0 0 32px rgba(29, 78, 216, 0.16);
 }
 
 html[data-theme="dark"] .text-gray-900,

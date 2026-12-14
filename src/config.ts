@@ -12,7 +12,7 @@ export const siteConfig = {
   aboutMe: 
   "Veteran IT professional and Systems Engineer with 5+ years of enterprise infrastructure experience and hands-on cloud and DevOps project experience. Skilled in systems administration, Microsoft Entra ID, Active Directory, PowerShell automation, and endpoint engineering, with a growing focus on cloud infrastructure, Infrastructure as Code, CI/CD, and DevOps practices. Passionate about infrastructure modernization, automation, and building secure, scalable, and reliable cloud environments.",
   
-  skills: ["Javascript", "React", "Node.js", "Python", "AWS", "Docker", "Kubernetes", "Linux", "Windows Server", "Active Directory", "PowerShell", "Bash", "SQL Server", "TSQL"],
+  skills: ["Javascript", "React", "Node.js", "Python", "Terraform", "AWS", "Docker","Ansible", "Kubernetes", "Linux", "Git", "OIDC", "Prometheus", "Grafana", "Jenkins", "Nginx", "Apache", "Windows Server", "Active Directory", "PowerShell", "Bash", "SQL Server"],
   projects: [
     {
       name: "Employee Management Application",
@@ -39,7 +39,7 @@ export const siteConfig = {
   experience: [
     {
       company: "Remote",
-      title: "Independent Cloud & Devops Consultant",
+      title: "Independent Cloud & DevOps Consultant",
       dateRange: "Mar 2026 - Present",
       bullets: [
         "Designed and implemented scalable cloud infrastructure solutions for clients across various industries",
