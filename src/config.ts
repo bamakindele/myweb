@@ -6,7 +6,7 @@ export const siteConfig = {
   social: {
     email: "bam.akindele@gmail.com",
     linkedin: "https://linkedin.com/in/bamidele-akindele-4ab97b189",
-    twitter: "https://x.com/bamideleakindele",
+    twitter: "https://x.com/bamakindele",
     github: "https://github.com/bamakindele",
   },
   aboutMe: 
